@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Geografiya olami</title>
+<meta name="claude:search" content="Geografiya haqida oʻzbekcha oʻquv sayti. Davlatlar va poytaxtlar, dengiz, koʻl va daryolar, boʻgʻiz va qoʻltiqlar, sovuq, iliq va issiq shamollar, geografik oʻlkalar va atamalar izohi. Qidiruv va boʻlimlarga ajratilgan kartalar bilan koʻrinadi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f8fb;--card:#fff;--tx:#14232e;--mu:#5a6b77;--ac:#0b6fa4;--bd:#d9e4ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a22;--card:#172530;--tx:#e6eef4;--mu:#9bb0bf;--ac:#5bb8ea;--bd:#25384580;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a22;--card:#172530;--tx:#e6eef4;--mu:#9bb0bf;--ac:#5bb8ea;--bd:#253845;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+header{padding:18px 16px 8px;max-width:900px;margin:0 auto}
+h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;color:var(--mu);font-size:14px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:900px;margin:0 auto}
+nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:20px;font-size:14px;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:900px;margin:0 auto;padding:0 16px 32px}
+input{width:100%;padding:11px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-size:16px;margin:6px 0 12px}
+.intro{color:var(--mu);font-size:14px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
+.c b{display:block;font-size:16px}
+.c i{display:block;color:var(--ac);font-style:normal;font-size:13px;margin:2px 0 4px}
+.c span{font-size:14px;color:var(--mu)}
+.empty{color:var(--mu);padding:20px 0}
+</style>
+</head>
+<body>
+<header><h1>🌍 Geografiya olami</h1><p>Davlatlar, suvlar, shamollar va atamalar — bir joyda</p></header>
+<nav id="tabs"></nav>
+<main><input id="q" type="search" placeholder="Qidirish..."><p class="intro" id="intro"></p><div class="grid" id="list"></div></main>
+<script>
+var D={
+countries:{t:"Davlatlar",i:"Davlat nomi va poytaxti (qit'asi bilan).",d:[
+["Oʻzbekiston","Toshkent","Osiyo, Markaziy Osiyo; ikki karra dengizga chiqishi yoʻq davlat"],
+["Qozogʻiston","Astana","Osiyo; maydoni jihatidan dunyoda 9-oʻrin"],
+["Qirgʻiziston","Bishkek","Osiyo; togʻli davlat, Issiqkoʻl shu yerda"],
+["Tojikiston","Dushanbe","Osiyo; Pomir togʻlari"],
+["Turkmaniston","Ashgabot","Osiyo; Qoraqum choʻli"],
+["Afgʻoniston","Kobul","Osiyo; Hindukush togʻlari"],
+["Rossiya","Moskva","Yevroosiyo; maydoni boʻyicha dunyoda eng katta"],
+["Xitoy","Pekin","Osiyo; aholisi eng koʻp davlatlardan biri"],
+["Hindiston","Nyu-Dehli","Osiyo; Hind yarimoroli"],
+["Yaponiya","Tokio","Osiyo; orollar davlati"],
+["Koreya Respublikasi","Seul","Osiyo; Koreya yarimoroli"],
+["Pokiston","Islomobod","Osiyo; Hind daryosi vodiysi"],
+["Eron","Tehron","Osiyo; Fors qoʻltigʻi bilan chegaradosh"],
+["Turkiya","Anqara","Osiyo va Yevropa; Bosfor va Dardanell boʻgʻizlari"],
+["Saudiya Arabistoni","Ar-Riyod","Osiyo; Arabiston yarimoroli"],
+["Indoneziya","Jakarta","Osiyo; dunyodagi eng koʻp orolli davlat"],
+["Misr","Qohira","Afrika; Nil daryosi, Suvaysh kanali"],
+["Nigeriya","Abuja","Afrika; aholisi eng koʻp Afrika davlati"],
+["Efiopiya","Addis-Ababa","Afrika; Sharqiy Afrika togʻ platosi"],
+["Janubiy Afrika","Pretoriya","Afrika; uch poytaxtli davlat (Pretoriya, Keyptaun, Blumfontein)"],
+["Germaniya","Berlin","Yevropa; Yevropa Ittifoqining yirik davlati"],
+["Fransiya","Parij","Yevropa; Atlantika va Oʻrta dengiz sohili"],
+["Italiya","Rim","Yevropa; Apennin yarimoroli"],
+["Ispaniya","Madrid","Yevropa; Pireney yarimoroli"],
+["Buyuk Britaniya","London","Yevropa; orol davlati"],
+["Ukraina","Kiyev","Yevropa; Dnepr daryosi"],
+["Polsha","Varshava","Yevropa; Boltiq dengizi sohili"],
+["AQSH","Vashington","Shimoliy Amerika; 50 shtat"],
+["Kanada","Ottava","Shimoliy Amerika; maydoni dunyoda 2-oʻrin"],
+["Meksika","Mexiko","Shimoliy Amerika"],
+["Braziliya","Brazilia","Janubiy Amerika; Amazonka daryosi"],
+["Argentina","Buenos-Ayres","Janubiy Amerika; Patagoniya"],
+["Avstraliya","Kanberra","Avstraliya; oʻz qitʼasini egallagan davlat"],["Mongoliya","Ulan-Bator","Osiyo; dengizga chiqishi yoʻq, Gobi choʻli"],["Vetnam","Xanoy","Osiyo; Mekong daryosi deltasi"],["Tailand","Bangkok","Osiyo; Hindixitoy yarimoroli"],["Malayziya","Kuala-Lumpur","Osiyo; Malakka boʻgʻizi sohilida"],["Filippin","Manila","Osiyo; 7000 dan ortiq orol"],["Ozarbayjon","Boku","Osiyo; Kaspiy dengizi sohili"],["Gruziya","Tbilisi","Osiyo; Kavkaz togʻlari, Qora dengiz sohili"],["Armaniston","Yerevan","Osiyo; Kavkaz togʻlari"],["Isroil","Quddus","Osiyo; Oʻrta dengiz sohili"],["Iroq","Bagʻdod","Osiyo; Dajla va Furot daryolari"],["Marokash","Rabot","Afrika; Gibraltar boʻgʻizi sohilida"],["Jazoir","Jazoir","Afrika; Afrikadagi eng katta davlat maydoni boʻyicha"],["Keniya","Nayrobi","Afrika; Kilimanjaro yaqinida"],["Kongo DR","Kinshasa","Afrika; Kongo daryosi"],["Shvetsiya","Stokgolm","Yevropa; Boltiq dengizi sohili"],["Norvegiya","Oslo","Yevropa; fyordlar mamlakati"],["Finlyandiya","Xelsinki","Yevropa; minglab koʻllar mamlakati"],["Latviya","Riga","Yevropa; Boltiq boʻyi davlati"],["Litva","Vilnyus","Yevropa; Boltiq boʻyi davlati"],["Estoniya","Tallin","Yevropa; Boltiq boʻyi davlati"],["Gollandiya","Amsterdam","Yevropa; hududining katta qismi dengiz sathidan past"],["Shveysariya","Bern","Yevropa; Alp togʻlari, dengizga chiqishi yoʻq"],["Gretsiya","Afina","Yevropa; Egey va Ioniya dengizlari"],["Portugaliya","Lissabon","Yevropa; Atlantika sohilida"],["Chili","Santyago","Janubiy Amerika; Tinch okeani boʻylab choʻzilgan"],["Peru","Lima","Janubiy Amerika; And togʻlari"],["Kolumbiya","Bogota","Janubiy Amerika"],["Kuba","Gavana","Shimoliy Amerika; Karib dengizidagi orol"],["Yangi Zelandiya","Vellington","Okeaniya; ikki katta orol, maydoni ~268 ming km²"],["Suriya","Damashq","Osiyo; maydoni ~185 ming km², Oʻrta dengiz sohilida"],["Iordaniya","Ammon","Osiyo; ~89 ming km², Yaqin Sharq"],["Ummon","Maskat","Osiyo; ~310 ming km², Arabiston janubi-sharqida"],["BAA","Abu-Dabi","Osiyo; ~84 ming km², Fors qoʻltigʻi sohilida"],["Quvayt","Quvayt","Osiyo; ~18 ming km², Fors qoʻltigʻi boshida"],["Yaman","Sano","Osiyo; ~528 ming km², Arabiston janubi"],["Nepal","Katmandu","Osiyo; ~147 ming km², Himolay etagida, dengizga chiqishi yoʻq"],["Bangladesh","Dakka","Osiyo; ~148 ming km², Ganga-Brahmaputra deltasi"],["Shri-Lanka","Shri-Jayavardenepura-Kotte","Osiyo; ~66 ming km², Hind okeanidagi orol"],["Myanma","Naypyido","Osiyo; ~677 ming km², Bengal qoʻltigʻi sohilida"],["Kambodja","Pnompen","Osiyo; ~181 ming km², Mekong daryosi boʻyida"],["Laos","Vyentyan","Osiyo; ~237 ming km², dengizga chiqishi yoʻq"],["KXDR","Pxenyan","Osiyo; ~121 ming km², Koreya yarimorolining shimoli"],["Singapur","Singapur","Osiyo; ~730 km², Malakka boʻgʻizi yaqinidagi orol-shahar"],["Liviya","Tripoli","Afrika; ~1,76 mln km², Oʻrta dengiz sohili, Sahroyi Kabir"],["Sudan","Xartum","Afrika; ~1,86 mln km², Nil daryosi boʻyida"],["Tanzaniya","Dodoma","Afrika; ~945 ming km², Kilimanjaro shu yerda"],["Uganda","Kampala","Afrika; ~241 ming km², Viktoriya koʻli sohilida"],["Angola","Luanda","Afrika; ~1,25 mln km², Atlantika sohili"],["Mozambik","Maputo","Afrika; ~802 ming km², Hind okeani sohili"],["Madagaskar","Antananarivo","Afrika; ~587 ming km², dunyodagi 4-yirik orol"],["Gana","Akkra","Afrika; ~239 ming km², Gvineya qoʻltigʻi sohili"],["Senegal","Dakar","Afrika; ~197 ming km², Atlantika sohili"],["Zambiya","Lusaka","Afrika; ~753 ming km², Zambezi daryosi, Viktoriya sharsharasi"],["Zimbabve","Xarare","Afrika; ~391 ming km²"],["Namibiya","Vindxuk","Afrika; ~825 ming km², Namib choʻli"],["Tunis","Tunis","Afrika; ~164 ming km², Oʻrta dengiz sohili"],["Mali","Bamako","Afrika; ~1,24 mln km², Niger daryosi, Sahroyi Kabir"],["Chad","Njamena","Afrika; ~1,28 mln km², Chad koʻli atrofi"],["Ruminiya","Buxarest","Yevropa; ~238 ming km², Karpat togʻlari, Qora dengiz sohili"],["Bolgariya","Sofiya","Yevropa; ~111 ming km², Qora dengiz sohili"],["Serbiya","Belgrad","Yevropa; ~88 ming km², Dunay va Sava qoʻshilishida"],["Chexiya","Praga","Yevropa; ~79 ming km², dengizga chiqishi yoʻq"],["Avstriya","Vena","Yevropa; ~84 ming km², Alp togʻlari, Dunay boʻyida"],["Vengriya","Budapesht","Yevropa; ~93 ming km², Dunay daryosi"],["Belgiya","Bryussel","Yevropa; ~30,5 ming km², Shimoliy dengiz sohili"],["Daniya","Kopengagen","Yevropa; ~43 ming km², Boltiq boʻgʻizlari hududi"],["Irlandiya","Dublin","Yevropa; ~70 ming km², Atlantikadagi orol"],["Islandiya","Reykyavik","Yevropa; ~103 ming km², vulqon va geyzerlar oroli"],["Belarus","Minsk","Yevropa; ~208 ming km², dengizga chiqishi yoʻq"],["Moldova","Kishinyov","Yevropa; ~34 ming km², Prut va Dnestr oraligʻi"],["Venesuela","Karakas","Janubiy Amerika; ~916 ming km², Karib dengizi sohili, Orinoko"],["Boliviya","Sukre","Janubiy Amerika; ~1,1 mln km², And togʻlari, dengizga chiqishi yoʻq"],["Ekvador","Kito","Janubiy Amerika; ~284 ming km², ekvator chizigʻida"],["Urugvay","Montevideo","Janubiy Amerika; ~176 ming km², Atlantika sohili"],["Paragvay","Asunson","Janubiy Amerika; ~407 ming km², dengizga chiqishi yoʻq"],["Panama","Panama","Markaziy Amerika; ~75 ming km², Panama kanali"]]},
+water:{t:"Dengiz, koʻl, daryo",i:"Suv obyektlari va ularning joylashuvi.",d:[
+["Qora dengiz","Dengiz","Yevropa va Osiyo oraligʻida; Bosfor boʻgʻizi orqali Oʻrta dengizga ulanadi"],
+["Kaspiy dengizi","Dengiz-koʻl","Yevropa va Osiyo chegarasida; dunyodagi eng katta yopiq suv havzasi"],
+["Orol dengizi","Dengiz-koʻl","Oʻzbekiston va Qozogʻiston; suvi keskin kamaygan"],
+["Boltiq dengizi","Dengiz","Shimoliy Yevropa; Skandinaviya yarimoroli va Polsha, Litva, Latviya, Estoniya sohillari"],
+["Oʻrta dengiz","Dengiz","Yevropa, Osiyo va Afrika oraligʻida; Gibraltar boʻgʻizi orqali Atlantikaga ochiladi"],
+["Qizil dengiz","Dengiz","Afrika va Arabiston oraligʻi; Suvaysh kanali orqali Oʻrta dengizga ulangan"],
+["Shimoliy dengiz","Dengiz","Britaniya va Yevropa materigi oraligʻida"],
+["Tinch okeani","Okean","Dunyodagi eng katta va eng chuqur okean"],
+["Atlantika okeani","Okean","Amerika bilan Yevropa va Afrika oraligʻida"],
+["Hind okeani","Okean","Afrika, Osiyo va Avstraliya oraligʻida"],
+["Shimoliy Muz okeani","Okean","Arktikada; eng kichik va eng sovuq okean"],
+["Baykal","Koʻl","Sibir, Rossiya; dunyodagi eng chuqur va chuchuk suvli koʻl"],
+["Viktoriya","Koʻl","Sharqiy Afrika; Afrikadagi eng katta koʻl"],
+["Yuqori koʻl (Superior)","Koʻl","Shimoliy Amerika, Buyuk koʻllar; chuchuk suvli eng katta koʻl maydoni boʻyicha"],
+["Balxash","Koʻl","Qozogʻiston; bir qismi chuchuk, bir qismi sho'r"],
+["Issiqkoʻl","Koʻl","Qirgʻiziston; togʻ koʻli, qishda muzlamaydi"],
+["Titikaka","Koʻl","Peru va Boliviya; dunyodagi eng baland yirik koʻllardan biri"],
+["Nil","Daryo","Afrika; dunyodagi eng uzun daryolardan biri, Oʻrta dengizga quyiladi"],
+["Amazonka","Daryo","Janubiy Amerika; suvi eng koʻp daryo, Atlantikaga quyiladi"],
+["Yantszi","Daryo","Xitoy; Osiyodagi eng uzun daryo"],
+["Missisipi","Daryo","AQSH; Meksika qoʻltigʻiga quyiladi"],
+["Volga","Daryo","Rossiya; Yevropadagi eng uzun daryo, Kaspiyga quyiladi"],
+["Dunay","Daryo","Yevropa; 10 dan ortiq davlatdan oʻtib Qora dengizga quyiladi"],
+["Amudaryo","Daryo","Markaziy Osiyo; Orol dengiziga quyilgan"],
+["Sirdaryo","Daryo","Markaziy Osiyo; Orol dengiziga quyiladi"],
+["Zarafshon","Daryo","Oʻzbekiston; Samarqand va Buxoro hududlari"],
+["Ganga","Daryo","Hindiston; Bengal qoʻltigʻiga quyiladi"],["Kongo","Daryo","Markaziy Afrika; Atlantikaga quyiladi"],["Mekong","Daryo","Janubi-Sharqiy Osiyo; Xitoydan Vetnamgacha"],["Lena","Daryo","Sibir; Shimoliy Muz okeaniga quyiladi"],["Ob","Daryo","Sibir; Shimoliy Muz okeaniga quyiladi"],["Reyn","Daryo","Yevropa; Shimoliy dengizga quyiladi"],["Hind","Daryo","Pokiston; Arab dengiziga quyiladi"],["Dajla va Furot","Daryo","Iroq; Fors qoʻltigʻiga quyiladi"],["Orinoko","Daryo","Venesuela; Atlantikaga quyiladi"],["Murray","Daryo","Avstraliya; mamlakatdagi eng uzun daryo"],["Qashqadaryo","Daryo","Oʻzbekiston; Qarshi shahri yaqinidan oʻtadi"],["Surxondaryo","Daryo","Oʻzbekiston; Amudaryoga quyiladi"],["Chirchiq","Daryo","Oʻzbekiston; Toshkent viloyati, Sirdaryoga quyiladi"],["Arab dengizi","Dengiz","Hind okeanining shimoli-gʻarbi; Hindiston va Arabiston oraligʻi"],["Egey dengizi","Dengiz","Gretsiya va Turkiya oraligʻi"],["Sariq dengiz","Dengiz","Xitoy va Koreya oraligʻi"],["Karib dengizi","Dengiz","Markaziy va Janubiy Amerika oraligʻi"],["Oxot dengizi","Dengiz","Rossiyaning Uzoq Sharqi; Tinch okeanida"],["Mirtvoye (Oʻlik dengiz)","Koʻl","Isroil va Iordaniya oraligʻi; sho'rligi juda yuqori, dunyodagi eng past quruqlik nuqtasi"],["Chad","Koʻl","Afrika; Sahroyi Kabir janubida, maydoni ~1500-20000 km² (mavsumga qarab)"],["Michigan koʻli","Koʻl","Shimoliy Amerika, AQSH; ~58 ming km², Buyuk koʻllardan biri"],["Guron koʻli","Koʻl","AQSH va Kanada oraligʻi; ~60 ming km²"],["Tanganika","Koʻl","Afrika; ~33 ming km², dunyodagi eng uzun chuchuk koʻl"],["Malavi","Koʻl","Afrika; ~29,6 ming km², Mozambik va Tanzaniya yaqinida"],["Ladoga","Koʻl","Rossiya, Sankt-Peterburg yaqinida; ~17,7 ming km², Yevropadagi eng katta koʻl"],["Eri koʻli","Koʻl","AQSH va Kanada; ~25,7 ming km²"],["Ontario koʻli","Koʻl","AQSH va Kanada; ~19 ming km², Niagara sharsharasi yaqinida"],["Nikaragua koʻli","Koʻl","Markaziy Amerika; ~8,3 ming km²"],["Van koʻli","Koʻl","Turkiya sharqi; ~3,7 ming km², sho'r koʻl"],["Sevan","Koʻl","Armaniston; ~1,2 ming km², togʻ koʻli"],["Zaysan","Koʻl","Qozogʻiston sharqi; ~1,8 ming km²"],["Xuvsgul","Koʻl","Mongoliya shimoli; ~2,8 ming km²"],["Aydarkoʻl","Koʻl","Oʻzbekiston, Navoiy va Jizzax oraligʻi; ~3 ming km² (sun'iy hosil boʻlgan)"],["Sarez","Koʻl","Tojikiston, Pomir; ~80 km², zilzila sabab togʻ koʻli"],["Azov dengizi","Dengiz","Rossiya va Ukraina oraligʻi; ~39 ming km², eng sayoz dengiz"],["Marmara dengizi","Dengiz","Turkiya ichida; ~11,4 ming km², Bosfor va Dardanell orasida"],["Adriatika dengizi","Dengiz","Italiya va Balkan yarimoroli oraligʻi; ~138 ming km²"],["Barents dengizi","Dengiz","Shimoliy Muz okeani; ~1,4 mln km², Norvegiya va Rossiya shimoli"],["Beringov dengizi","Dengiz","Tinch okeani shimoli; ~2,3 mln km²"],["Karib dengizi","Dengiz","Atlantika; ~2,75 mln km²"],["Yapon dengizi","Dengiz","Yaponiya va Osiyo materigi oraligʻi; ~1 mln km²"],["Janubiy-Xitoy dengizi","Dengiz","Osiyo janubi-sharqi; ~3,5 mln km², eng katta dengiz"],["Tinch okeani maydoni","Okean","~165 mln km², Yer yuzasining uchdan biri"],["Atlantika okeani maydoni","Okean","~92 mln km²"],["Hind okeani maydoni","Okean","~73 mln km²"],["Missuri","Daryo","AQSH; ~3,77 ming km uzunlik, Missisipiga quyiladi"],["Yenisey","Daryo","Sibir; ~3,5 ming km, Shimoliy Muz okeaniga quyiladi"],["Amur","Daryo","Rossiya va Xitoy chegarasi; ~2,8 ming km, Oxot dengiziga quyiladi"],["Sariq daryo (Xuanxe)","Daryo","Xitoy; ~5,5 ming km, Bohay qoʻltigʻiga quyiladi"],["Zambezi","Daryo","Afrika janubi; ~2,6 ming km, Viktoriya sharsharasi"],["Niger","Daryo","Gʻarbiy Afrika; ~4,2 ming km, Gvineya qoʻltigʻiga quyiladi"],["Parana","Daryo","Janubiy Amerika; ~4,9 ming km, Atlantikaga quyiladi"],["Dnepr","Daryo","Belarus, Ukraina; ~2,2 ming km, Qora dengizga quyiladi"],["Don","Daryo","Rossiya; ~1,9 ming km, Azov dengiziga quyiladi"],["Ural daryosi","Daryo","Rossiya va Qozogʻiston; ~2,4 ming km, Kaspiyga quyiladi"],["Irtish","Daryo","Xitoy, Qozogʻiston, Rossiya; ~4,2 ming km, Obga quyiladi"],["Tarim","Daryo","Xitoy; ~2 ming km, Taklamakan choʻli yonida"],["Murgʻob","Daryo","Afgʻoniston va Turkmaniston; ~980 km, Marv vohasi"],["Chu","Daryo","Qirgʻiziston va Qozogʻiston; ~1,2 ming km"],["Naryn","Daryo","Qirgʻiziston; ~807 km, Sirdaryoni hosil qiladi"],["Vaxsh","Daryo","Tojikiston; ~524 km, Amudaryoni hosil qiladi"],["Seyna","Daryo","Fransiya; ~777 km, Parij orqali oʻtadi"],["Temza","Daryo","Buyuk Britaniya; ~346 km, London orqali oʻtadi"]]},
+straits:{t:"Boʻgʻiz va qoʻltiq",i:"Boʻgʻiz — ikki dengizni bogʻlovchi tor suv yoʻli. Qoʻltiq — quruqlikka kirib borgan suv qismi.",d:[
+["Bosfor","Boʻgʻiz","Turkiya; Qora dengiz bilan Marmara dengizini bogʻlaydi, Istanbul shahridan oʻtadi"],
+["Dardanell","Boʻgʻiz","Turkiya; Marmara bilan Egey dengizini bogʻlaydi"],
+["Gibraltar","Boʻgʻiz","Ispaniya va Marokash oraligʻi; Atlantikani Oʻrta dengiz bilan bogʻlaydi"],
+["Bering","Boʻgʻiz","Rossiya (Chukotka) va AQSH (Alyaska) oraligʻi; Shimoliy Muz va Tinch okeanini bogʻlaydi"],
+["Malakka","Boʻgʻiz","Malayziya va Indoneziya (Sumatra) oraligʻi; muhim savdo yoʻli"],
+["Xormuz","Boʻgʻiz","Fors va Ummon qoʻltiqlari oraligʻi; neft tashish uchun muhim"],
+["Doverskiy (Pa-de-Kale)","Boʻgʻiz","Britaniya va Fransiya oraligʻi"],
+["Orensund va Kattegat","Boltiq boʻgʻizlari","Daniya hududi; Boltiq dengizini Shimoliy dengiz bilan bogʻlaydi"],
+["Magellan","Boʻgʻiz","Janubiy Amerika janubi; Atlantika va Tinch okeani oraligʻi"],
+["Fors qoʻltigʻi","Qoʻltiq","Eron va Arabiston oraligʻi; neftga boy"],
+["Meksika qoʻltigʻi","Qoʻltiq","Shimoliy Amerika; Atlantika okeanining chekka qismi"],
+["Bengal qoʻltigʻi","Qoʻltiq","Hind okeanining shimoli; Hindiston va Myanma oraligʻi"],
+["Biskay qoʻltigʻi","Qoʻltiq","Fransiya va Ispaniya sohillari; Atlantika okeanida"],
+["Finlyandiya qoʻltigʻi","Qoʻltiq","Boltiq dengizining sharqiy qismi; Sankt-Peterburg shu yerda"],
+["Aden qoʻltigʻi","Qoʻltiq","Arabiston janubi; Qizil dengizni Hind okeani bilan bogʻlaydi"],
+["Gudzon qoʻltigʻi","Qoʻltiq","Kanada shimoli; juda sovuq, muzlaydi"],["Suvaysh kanali","Sunʼiy yoʻl","Misr; Oʻrta va Qizil dengizlarni bogʻlaydi"],["Panama kanali","Sunʼiy yoʻl","Panama; Atlantika va Tinch okeanini bogʻlaydi"],["Kerch boʻgʻizi","Boʻgʻiz","Qora dengiz va Azov dengizi oraligʻi"],["Mozambik boʻgʻizi","Boʻgʻiz","Madagaskar va Afrika oraligʻi"],["Bab-el-Mandeb","Boʻgʻiz","Qizil dengiz va Aden qoʻltigʻi oraligʻi"],["Davis boʻgʻizi","Boʻgʻiz","Grenlandiya va Baffin oroli oraligʻi"],["Riga qoʻltigʻi","Qoʻltiq","Boltiq dengizida; Latviya va Estoniya sohilida"],["Botniya qoʻltigʻi","Qoʻltiq","Boltiq dengizining shimoli; Shvetsiya va Finlyandiya oraligʻi"],["Ummon qoʻltigʻi","Qoʻltiq","Arab dengizining qismi; Xormuz boʻgʻizi orqali Forsga ulanadi"],["Kaliforniya qoʻltigʻi","Qoʻltiq","Meksika gʻarbi; Tinch okeani qismi"],["Alyaska qoʻltigʻi","Qoʻltiq","Shimoliy Amerika shimoli-gʻarbi; Tinch okeani qismi"],["Bosfor (oʻlcham)","Boʻgʻiz","Uzunligi ~31 km, eni 0,7-3,7 km; Istanbulni Yevropa va Osiyo qismlariga boʻladi"],["Gibraltar (oʻlcham)","Boʻgʻiz","Eng tor joyi ~14 km; Yevropa va Afrika oraligʻi"],["Doverskiy (oʻlcham)","Boʻgʻiz","Eng tor joyi ~33 km; Manyoq kanalini Shimoliy dengiz bilan bogʻlaydi"],["Drake yoʻli","Boʻgʻiz","Eni ~800 km; Janubiy Amerika va Antarktida oraligʻi, eng keng boʻgʻiz"],["Mesina boʻgʻizi","Boʻgʻiz","Italiya, Sitsiliya oroli va materik oraligʻi; eni ~3 km"],["Florida boʻgʻizi","Boʻgʻiz","AQSH va Kuba oraligʻi; Gulf Stream shu yerda boshlanadi"],["Yukatan boʻgʻizi","Boʻgʻiz","Meksika va Kuba oraligʻi; Karib dengizini Meksika qoʻltigʻi bilan bogʻlaydi"],["Tayvan boʻgʻizi","Boʻgʻiz","Xitoy va Tayvan oroli oraligʻi; ~180 km"],["Koreya boʻgʻizi","Boʻgʻiz","Koreya va Yaponiya oraligʻi"],["Sunda boʻgʻizi","Boʻgʻiz","Sumatra va Yava orollari oraligʻi, Indoneziya"],["Bass boʻgʻizi","Boʻgʻiz","Avstraliya va Tasmaniya oroli oraligʻi"],["Gudzon boʻgʻizi","Boʻgʻiz","Kanada shimoli; Gudzon qoʻltigʻini Atlantika bilan bogʻlaydi"],["Genuya qoʻltigʻi","Qoʻltiq","Italiya shimoli-gʻarbi; Oʻrta dengiz qismi"],["Sidra qoʻltigʻi","Qoʻltiq","Liviya sohilida; Oʻrta dengiz qismi"],["Gvineya qoʻltigʻi","Qoʻltiq","Gʻarbiy Afrika; Atlantika okeani qismi"],["Tailand qoʻltigʻi","Qoʻltiq","Janubi-Sharqiy Osiyo; Tailand va Vetnam oraligʻi"],["Tonkin qoʻltigʻi","Qoʻltiq","Vetnam va Xitoy oraligʻi"],["Bohay qoʻltigʻi","Qoʻltiq","Xitoy shimoli-sharqi; Sariq dengiz qismi"],["Karpentariya qoʻltigʻi","Qoʻltiq","Avstraliya shimoli"],["Sent-Lorens qoʻltigʻi","Qoʻltiq","Kanada sharqi; Atlantika okeani qismi"],["Qorabogʻozgʻol","Qoʻltiq","Turkmaniston; Kaspiy dengizining sho'r qoʻltigʻi"],["Panama qoʻltigʻi","Qoʻltiq","Panama janubi; Tinch okeani qismi"],["Buyuk Avstraliya qoʻltigʻi","Qoʻltiq","Avstraliya janubi; Hind okeani qismi"]]},
+winds:{t:"Shamollar",i:"Shamollar harorat va hosil boʻlish joyiga qarab: sovuq, iliq va issiq.",d:[
+["Bora","Sovuq shamol","Adriatika dengizi sohillari; togʻdan dengizga qarab kuchli esadi"],
+["Mistral","Sovuq shamol","Fransiyaning Oʻrta dengiz sohili; shimoldan esadigan quruq, sovuq shamol"],
+["Burana (Purga)","Sovuq shamol","Rossiya, Qozogʻiston dashtlari; qor bilan aralash kuchli qish shamoli"],
+["Arktika shamoli","Sovuq shamol","Shimoliy Muz okeanidan keladi; havoni keskin sovutadi"],
+["Fyon","Iliq shamol","Alp togʻlari; togʻ yonbagʻridan tushadigan iliq va quruq shamol, qorni tez eritadi"],
+["Gulf Stream havosi","Iliq havo","Shimoliy Atlantika; iliq okean oqimi Yevropa iqlimini yumshatadi"],
+["Passat","Doimiy shamol","Tropiklarda; subtropik bosim kamaridan ekvatorga esadi"],
+["Musson","Mavsumiy shamol","Janubiy Osiyo; yozda dengizdan (yomgʻirli), qishda quruqlikdan (quruq) esadi"],
+["Briz","Mahalliy shamol","Dengiz va koʻl sohillari; kunduz dengizdan, kechasi quruqlikdan esadi"],
+["Sirokko","Issiq shamol","Sahroyi Kabirdan Oʻrta dengiz tomon esadi; qum va chang olib keladi"],
+["Xamsin","Issiq shamol","Misr va Yaqin Sharq; bahorda esadigan changli choʻl shamoli"],
+["Samum","Issiq shamol","Arabiston va Shimoliy Afrika choʻllari; juda quruq va qaynoq"],
+["Garmsil","Issiq shamol","Markaziy Osiyo; choʻldan esadigan quruq, issiq shamol"],
+["Afgʻon shamoli","Issiq shamol","Termiz va Amudaryo boʻyi; changli va issiq"],["Xarmattan","Issiq shamol","Gʻarbiy Afrika; Sahroyi Kabirdan esadi, juda quruq va changli"],["Santa-Ana","Issiq shamol","Kaliforniya; togʻdan tushadigan quruq va issiq"],["Zonda","Issiq shamol","And togʻlaridan Argentinaga tushadigan fyon turi"],["Chinuk","Iliq shamol","Shimoliy Amerika, Qoyali togʻlar; qorni tez eritadi"],["Pampero","Sovuq shamol","Argentina pampasi; janubi-gʻarbdan keladigan sovuq shamol"],["Nortr","Sovuq shamol","AQSH va Meksika qoʻltigʻi; shimoldan keladigan keskin sovuq"],["Gʻarbiy shamollar","Doimiy shamol","Moʻtadil kengliklarda; Yevropaga nam havo keltiradi"],["Tornado","Boʻron","Girdobli kuchli shamol; koʻpincha AQSHda uchraydi"],["Tayfun","Boʻron","Tinch okeanining gʻarbidagi tropik boʻron"],["Uragan","Boʻron","Atlantika va Karib havzasidagi tropik boʻron"]]},
+mount:{t:"Togʻlar",i:"Dunyoning yirik togʻ tizimlari va choʻqqilari.",d:[["Everest (Chomolungma)","Choʻqqi","Himolay; dunyodagi eng baland nuqta, taxminan 8849 m"],["Himolay","Togʻ tizimi","Osiyo; Hindiston, Nepal, Xitoy"],["Pomir","Togʻ tizimi","Tojikiston va Qirgʻiziston; dunyo tomi deb ataladi"],["Tyanshan","Togʻ tizimi","Markaziy Osiyo; Oʻzbekiston, Qirgʻiziston, Xitoy"],["Hindukush","Togʻ tizimi","Afgʻoniston va Pokiston"],["Ural","Togʻ tizimi","Yevropa va Osiyo chegarasi"],["Alp","Togʻ tizimi","Markaziy Yevropa; eng baland choʻqqisi Monblan"],["Kavkaz","Togʻ tizimi","Qora va Kaspiy dengizlari oraligʻi; eng baland Elbrus"],["And","Togʻ tizimi","Janubiy Amerika gʻarbi; dunyodagi eng uzun togʻ tizimi"],["Qoyali togʻlar","Togʻ tizimi","Shimoliy Amerika gʻarbi"],["Kilimanjaro","Choʻqqi","Tanzaniya; Afrikadagi eng baland nuqta"],["Elbrus","Choʻqqi","Kavkaz; Yevropadagi eng baland choʻqqi hisoblanadi"],["Aconcagua","Choʻqqi","Argentina; Amerikadagi eng baland choʻqqi"],["Fudziyama","Vulqon","Yaponiya; mamlakatning eng baland nuqtasi"],["Vezuviy","Vulqon","Italiya; Neapol yaqinida"],["K2 (Chogori)","Choʻqqi","Karakorum, Pokiston va Xitoy chegarasi; 8611 m, dunyoda 2-baland"],["Kanchenjunga","Choʻqqi","Himolay, Hindiston va Nepal chegarasi; 8586 m"],["Makalu","Choʻqqi","Himolay, Nepal va Xitoy chegarasi; 8485 m"],["Annapurna","Choʻqqi","Himolay, Nepal; 8091 m"],["Ismoil Somoniy choʻqqisi","Choʻqqi","Pomir, Tojikiston; 7495 m, Tojikistonning eng baland nuqtasi"],["Pobeda choʻqqisi","Choʻqqi","Tyanshan, Qirgʻiziston va Xitoy chegarasi; 7439 m"],["Xon-Tengri","Choʻqqi","Tyanshan, Qirgʻiziston, Qozogʻiston va Xitoy oraligʻi; ~7010 m"],["Xazrati Sulton","Choʻqqi","Hisor tizmasi, Oʻzbekiston; 4643 m, Oʻzbekistonning eng baland nuqtasi"],["Monblan","Choʻqqi","Alp, Fransiya va Italiya chegarasi; 4806 m, Gʻarbiy Yevropaning eng baland nuqtasi"],["Matterxorn","Choʻqqi","Alp, Shveysariya va Italiya chegarasi; 4478 m"],["Denali (Makkinli)","Choʻqqi","Alyaska, AQSH; 6190 m, Shimoliy Amerikaning eng baland nuqtasi"],["Vinson massivi","Choʻqqi","Antarktida; 4892 m, qit'aning eng baland nuqtasi"],["Kenya togʻi","Choʻqqi","Keniya; 5199 m, ekvator yaqinida"],["Ararat","Choʻqqi","Turkiya sharqi; 5137 m"],["Demavend","Vulqon","Eron, Elburs togʻlari; 5610 m"],["Chimboraso","Vulqon","Ekvador; 6263 m, Yer markazidan eng uzoq nuqta"],["Etna","Vulqon","Italiya, Sitsiliya oroli; ~3357 m, Yevropadagi eng baland faol vulqon"],["Krakatau","Vulqon","Indoneziya, Sunda boʻgʻizi; 1883-yilgi kuchli otilish bilan mashhur"],["Karpat togʻlari","Tizma","Markaziy va Sharqiy Yevropa; ~1500 km uzunlikda"],["Pireney","Tizma","Fransiya va Ispaniya chegarasi; eng baland Aneto, 3404 m"],["Atlas","Tizma","Shimoliy Afrika, Marokash va Jazoir; Sahroyi Kabirning shimolida"],["Appalachi","Tizma","AQSH sharqi; ~2400 km uzunlikda"],["Oltoy","Tizma","Rossiya, Qozogʻiston, Xitoy, Mongoliya chegarasi; eng baland Belukha, 4506 m"],["Hisor tizmasi","Tizma","Oʻzbekiston va Tojikiston; Zarafshon va Qashqadaryo oraligʻi"],["Karakorum","Tizma","Pokiston, Hindiston, Xitoy; dunyodagi eng baland choʻqqilardan biri K2 shu yerda"]]},
+regions:{t:"Geografik oʻlkalar",i:"Tabiiy va tarixiy-geografik hududlar.",d:[
+["Markaziy Osiyo","Oʻlka","Oʻzbekiston, Qozogʻiston, Qirgʻiziston, Tojikiston, Turkmaniston; choʻl va togʻlar"],
+["Yaqin Sharq","Oʻlka","Gʻarbiy Osiyo va Misr; neft va qadimiy sivilizatsiyalar"],
+["Sahroyi Kabir","Oʻlka","Shimoliy Afrika; dunyodagi eng katta issiq choʻl"],
+["Sibir","Oʻlka","Rossiyaning Osiyo qismi; sovuq iqlim, taygalar"],
+["Skandinaviya","Oʻlka","Shimoliy Yevropa; Norvegiya, Shvetsiya, fyordlar"],
+["Patagoniya","Oʻlka","Janubiy Amerika janubi; Argentina va Chili, shamolli dashtlar"],
+["Amazoniya","Oʻlka","Janubiy Amerika; dunyodagi eng katta tropik oʻrmon"],
+["Alp togʻlari","Oʻlka","Markaziy Yevropa; Fransiya, Shveysariya, Italiya, Avstriya"],
+["Himolay","Oʻlka","Osiyo; dunyodagi eng baland togʻlar, Everest shu yerda"],
+["Arktika","Oʻlka","Shimoliy qutb atrofi; muz va sovuq"],
+["Antarktida","Oʻlka","Janubiy qutb; muz bilan qoplangan materik"],
+["Sharqiy Afrika","Oʻlka","Savannalar, Viktoriya koʻli, Kilimanjaro"],["Gobi choʻli","Choʻl","Mongoliya va Xitoy; ~1,3 mln km²"],["Qoraqum","Choʻl","Turkmaniston; ~350 ming km², mamlakat hududining ~80%"],["Qizilqum","Choʻl","Oʻzbekiston va Qozogʻiston; ~300 ming km², Amudaryo va Sirdaryo oraligʻi"],["Taklamakan","Choʻl","Xitoy gʻarbi, Tarim havzasi; ~337 ming km²"],["Sahroyi Kabir maydoni","Choʻl","Shimoliy Afrika; ~9,2 mln km², dunyodagi eng katta issiq choʻl"],["Arabiston choʻli (Rub-al-Xoli)","Choʻl","Arabiston janubi; ~650 ming km², dunyodagi eng katta qumli massivlardan biri"],["Atakama","Choʻl","Chili shimoli; ~105 ming km², yer yuzidagi eng quruq joy"],["Kalaxari","Choʻl","Janubiy Afrika; ~900 ming km²"],["Namib","Choʻl","Namibiya, Atlantika sohili; ~80 ming km²"],["Grenlandiya","Orol","Shimoliy Atlantika; ~2,17 mln km², dunyodagi eng katta orol"],["Yangi Gvineya","Orol","Okeaniya; ~786 ming km², 2-katta orol"],["Borneo","Orol","Janubi-Sharqiy Osiyo; ~743 ming km²"],["Madagaskar oroli","Orol","Hind okeani, Afrika sharqi; ~587 ming km²"],["Sumatra","Orol","Indoneziya; ~473 ming km²"],["Xonsyu","Orol","Yaponiya; ~227 ming km², Tokio shu yerda"],["Buyuk Britaniya oroli","Orol","Yevropa gʻarbi; ~229 ming km²"],["Kuba oroli","Orol","Karib dengizi; ~110 ming km²"],["Tasmaniya","Orol","Avstraliya janubi; ~68 ming km²"],["Arabiston yarimoroli","Yarimorol","Osiyo gʻarbi; ~3,2 mln km², dunyodagi eng katta yarimorol"],["Hindiston yarimoroli","Yarimorol","Janubiy Osiyo; Arab dengizi va Bengal qoʻltigʻi oraligʻi"],["Skandinaviya yarimoroli","Yarimorol","Shimoliy Yevropa; ~750 ming km², Norvegiya va Shvetsiya"],["Iberiya yarimoroli","Yarimorol","Yevropa janubi-gʻarbi; ~582 ming km², Ispaniya va Portugaliya"],["Kamchatka","Yarimorol","Rossiya Uzoq Sharqi; ~270 ming km², koʻp vulqonlar"],["Krim","Yarimorol","Qora dengizda; ~27 ming km²"],["Amazoniya maydoni","Oʻlka","Janubiy Amerika; ~5,5 mln km², Braziliya va qoʻshni davlatlar"],["Sibir maydoni","Oʻlka","Rossiya; ~13 mln km², Ural va Tinch okeani oraligʻi"]]},
+terms:{t:"Atamalar",i:"Geografiya atamalari va izohi.",d:[
+["Ekvator","Atama","Yer sharini shimoliy va janubiy yarim sharlarga boʻluvchi 0° kenglik chizigʻi"],
+["Meridian","Atama","Shimoliy va janubiy qutblarni tutashtiruvchi xayoliy chiziq; uzunlikni koʻrsatadi"],
+["Parallel","Atama","Ekvatorga parallel xayoliy aylana; kenglikni koʻrsatadi"],
+["Geografik kenglik","Atama","Joyning ekvatordan shimol yoki janubga burchak masofasi"],
+["Geografik uzunlik","Atama","Joyning Grinvich meridianidan sharq yoki gʻarbga burchak masofasi"],
+["Masshtab","Atama","Xaritadagi masofaning yerdagi haqiqiy masofaga nisbati"],
+["Azimut","Atama","Shimol yoʻnalishidan obyektga soat mili boʻyicha oʻlchangan burchak"],
+["Relyef","Atama","Yer yuzasining notekisliklari: togʻ, tekislik, vodiy"],
+["Iqlim","Atama","Joyning koʻp yillik oʻrtacha ob-havo rejimi"],
+["Atmosfera","Atama","Yerni oʻrab turuvchi havo qobigʻi"],
+["Delta","Atama","Daryoning dengizga quyilish joyidagi shoxobchalarga boʻlinib, choʻkindi toʻplangan hudud"],
+["Plato","Atama","Atrofidan baland, yuzasi yassi yer"],
+["Yarimorol","Atama","Uch tomoni suv bilan oʻralgan quruqlik"],
+["Orol","Atama","Hamma tomoni suv bilan oʻralgan kichik quruqlik"],
+["Fyord","Atama","Togʻlar orasiga chuqur kirib borgan tor dengiz qoʻltigʻi"],
+["Vulqon","Atama","Yer yorigʻidan magma va kul otilib chiqadigan togʻ"],
+["Zilzila","Atama","Yer qobigʻining tebranishi"],
+["Qit'a","Atama","Okeanlar bilan oʻralgan katta quruqlik: Yevroosiyo, Afrika, Shimoliy va Janubiy Amerika, Avstraliya, Antarktida"],["Tekislik","Atama","Yer yuzasining nisbatan tekis va past qismi"],["Vodiy","Atama","Togʻlar orasidagi past va choʻzinchoq joy"],["Kanyon","Atama","Daryo kesib oʻtgan chuqur va tik yonbagʻirli dara"],["Choʻl","Atama","Yogʻin juda kam, oʻsimlik siyrak boʻlgan hudud"],["Tayga","Atama","Ignabargli oʻrmonlar zonasi; Sibir va Kanadada"],["Savanna","Atama","Issiq oʻlkalarda oʻt va siyrak daraxtli hudud; Afrika"],["Tundra","Atama","Shimoliy sovuq hudud; daraxtsiz, yer osti muzloq"],["Mangʻu","Atama","Abadiy muzloq tuproq; Sibir va Alyaskada"],["Okean oqimi","Atama","Okeanda suvning doimiy harakati: iliq yoki sovuq boʻlishi mumkin"],["Havo massasi","Atama","Harorati va namligi bir xil boʻlgan katta havo hajmi"],["Siklon","Atama","Past bosimli markaz; yogʻingarchilik keltiradi"],["Antisiklon","Atama","Yuqori bosimli markaz; ochiq va quruq ob-havo"],["Mutlaq balandlik","Atama","Joyning dengiz sathidan balandligi"],["Estuariy","Atama","Daryoning dengizga quyilishida voronka shaklidagi keng ogʻiz"]]}};
+var cur="countries",tabs=document.getElementById("tabs"),q=document.getElementById("q"),list=document.getElementById("list"),intro=document.getElementById("intro");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+ var s=q.value.trim().toLowerCase(),sec=D[cur];
+ intro.textContent=sec.i;
+ var items=sec.d.filter(function(x){return x.join(" ").toLowerCase().indexOf(s)>-1});
+ list.innerHTML=items.length?items.map(function(x){return '<div class="c"><b>'+esc(x[0])+'</b><i>'+esc(x[1])+'</i><span>'+esc(x[2])+'</span></div>'}).join(""):'<div class="empty">Hech narsa topilmadi.</div>';
+}
+function tabsRender(){
+ tabs.innerHTML="";
+ Object.keys(D).forEach(function(k){
+  var b=document.createElement("button");b.textContent=D[k].t;if(k===cur)b.className="on";
+  b.onclick=function(){cur=k;q.value="";tabsRender();render()};tabs.appendChild(b);
+ });
+}
+q.oninput=render;tabsRender();render();
+</script>
+</body>
+</html>
